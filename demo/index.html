@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Demo — ChatWidget SDK</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f7f8fa; color: #111; }
+    nav {
+      background: #fff; border-bottom: 1px solid #e5e7eb;
+      padding: 0 2rem; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { font-weight: 700; font-size: 18px; color: #075E54; }
+    .hero { max-width: 720px; margin: 6rem auto; padding: 0 2rem; text-align: center; }
+    .hero h1 { font-size: 2.2rem; line-height: 1.25; margin-bottom: 1rem; }
+    .hero p { color: #6b7280; font-size: 1.05rem; line-height: 1.7; max-width: 500px; margin: 0 auto 2rem; }
+    .code-box {
+      background: #1e1e2e; border-radius: 12px; padding: 1.5rem;
+      text-align: left; margin: 0 auto; max-width: 640px;
+    }
+    .code-box pre { color: #cdd6f4; font-family: 'Fira Code', monospace; font-size: 13.5px; line-height: 1.7; overflow-x: auto; }
+    .comment { color: #6c7086; }
+    .key     { color: #89b4fa; }
+    .val     { color: #a6e3a1; }
+    .str     { color: #f38ba8; }
+    .tag     { color: #89dceb; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">● Mi Empresa</div>
+</nav>
+
+<section class="hero">
+  <h1>Widget de chat instalado<br/>con solo 2 líneas</h1>
+  <p>Prueba el widget en la esquina inferior derecha. Se instala en cualquier página web añadiendo este bloque antes del <code>&lt;/body&gt;</code>:</p>
+
+  <div class="code-box">
+    <pre><span class="comment">&lt;!-- 1. Configuración (antes del script) --&gt;</span>
+<span class="tag">&lt;script&gt;</span>
+  <span class="key">window</span>.ChatWidgetConfig = {
+    <span class="key">serverUrl</span>:   <span class="str">'https://tu-servidor.com'</span>,
+    <span class="key">companyName</span>: <span class="str">'Mi Empresa'</span>,
+    <span class="key">greeting</span>:    <span class="str">'¡Hola! ¿En qué te ayudamos?'</span>,
+    <span class="key">color</span>:       <span class="str">'#075E54'</span>,
+    <span class="key">position</span>:    <span class="str">'right'</span>,
+    <span class="key">avatarEmoji</span>: <span class="str">'🏢'</span>,
+  };
+<span class="tag">&lt;/script&gt;</span>
+
+<span class="comment">&lt;!-- 2. El script del widget --&gt;</span>
+<span class="tag">&lt;script</span> <span class="key">src</span>=<span class="str">"chat-widget.js"</span> <span class="key">async</span><span class="tag">&gt;&lt;/script&gt;</span></pre>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     INSTALACIÓN DEL WIDGET — solo estas 2 partes
+═════════════════════════════════════════════ -->
+<script>
+  window.ChatWidgetConfig = {
+    serverUrl:   'http://localhost:3000',   /* ← tu servidor NestJS */
+    companyName: 'Mi Empresa',
+    tagline:     'Normalmente respondemos en minutos',
+    greeting:    '¡Hola! 👋 Bienvenido a *Mi Empresa*. ¿En qué te podemos ayudar hoy?',
+    color:       '#075E54',
+    colorLight:  '#25D366',
+    position:    'right',
+    avatarEmoji: '🏢',
+  };
+</script>
+<script src="../dist/chat-widget.js" async></script>
+<!-- ════════════════════════════════════════════ -->
+
+</body>
+</html>
